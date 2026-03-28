@@ -1,9 +1,13 @@
 {
-  "name": "markdown-viewer",
-  "displayName": "Markdown Viewer",
-  "description": "A clean, fully formatted Markdown preview with Mermaid diagram support",
+  "name": "md-vision",
+  "displayName": "MD Vision",
+  "description": "A sleek, side-by-side Markdown previewer with Mermaid, Math, Alerts, and interactive toolbars.",
   "version": "1.0.0",
-  "publisher": "narayan",
+  "publisher": "NarayanDas",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/const-narayan/md-vision.git"
+  },
   "engines": {
     "vscode": "^1.85.0"
   },
