@@ -1,0 +1,732 @@
+/* ================================================================
+   Markdown Viewer — Webview Styles
+   Uses VS Code CSS variables for automatic theme adaptation
+   ================================================================ */
+
+:root {
+  --content-max-width: 860px;
+  --content-padding: 32px;
+  --radius: 8px;
+  --code-bg: rgba(128, 128, 128, 0.12);
+  --border-color: rgba(128, 128, 128, 0.2);
+  --table-stripe: rgba(128, 128, 128, 0.06);
+  --blockquote-border: rgba(100, 149, 237, 0.5);
+  --blockquote-bg: rgba(100, 149, 237, 0.06);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--vscode-editor-foreground);
+  background: var(--vscode-editor-background);
+}
+
+/* ---- Toolbar ---- */
+#toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--content-padding);
+  background: var(--vscode-editorGroupHeader-tabsBackground, var(--vscode-editor-background));
+  border-bottom: 1px solid var(--border-color);
+  font-size: 12px;
+  color: var(--vscode-foreground);
+  opacity: 0.7;
+  letter-spacing: 0.3px;
+  font-weight: 500;
+}
+
+/* ---- Preview container ---- */
+#preview-container {
+  height: calc(100vh - 40px);
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+#preview-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+#preview-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#preview-container::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.3);
+  border-radius: 4px;
+}
+
+#preview-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.5);
+}
+
+#content {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: var(--content-padding);
+  padding-bottom: 80px;
+}
+
+/* ---- Headings ---- */
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 1.6em;
+  margin-bottom: 0.6em;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--vscode-editor-foreground);
+}
+
+h1 {
+  font-size: 2em;
+  padding-bottom: 0.3em;
+  border-bottom: 2px solid var(--border-color);
+}
+
+h2 {
+  font-size: 1.5em;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-color);
+}
+
+h3 { font-size: 1.25em; }
+h4 { font-size: 1.1em; }
+h5 { font-size: 1em; }
+h6 { font-size: 0.9em; opacity: 0.8; }
+
+h1:first-child,
+h2:first-child,
+h3:first-child {
+  margin-top: 0;
+}
+
+/* ---- Paragraphs & Text ---- */
+p {
+  margin-bottom: 1em;
+}
+
+a {
+  color: var(--vscode-textLink-foreground, #4fc1ff);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+strong {
+  font-weight: 600;
+}
+
+em {
+  font-style: italic;
+}
+
+hr {
+  border: none;
+  height: 2px;
+  background: var(--border-color);
+  margin: 2em 0;
+  border-radius: 1px;
+}
+
+/* ---- Lists ---- */
+ul, ol {
+  margin-bottom: 1em;
+  padding-left: 2em;
+}
+
+li {
+  margin-bottom: 0.35em;
+}
+
+li > ul, li > ol {
+  margin-top: 0.35em;
+  margin-bottom: 0;
+}
+
+/* Task lists */
+ul.contains-task-list,
+ul .task-list-item {
+  list-style-type: none;
+}
+
+.task-list-item input[type="checkbox"] {
+  margin-right: 0.5em;
+}
+
+/* ---- Blockquotes ---- */
+blockquote {
+  margin: 1em 0;
+  padding: 0.8em 1.2em;
+  border-left: 4px solid var(--blockquote-border);
+  background: var(--blockquote-bg);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--vscode-editor-foreground);
+  opacity: 0.9;
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---- Inline code ---- */
+code {
+  font-family: var(--vscode-editor-font-family, 'SF Mono', 'Fira Code', 'Cascadia Code', Menlo, monospace);
+  font-size: 0.88em;
+  padding: 0.15em 0.45em;
+  background: var(--code-bg);
+  border-radius: 4px;
+}
+
+/* ---- Code blocks ---- */
+.code-block-wrapper {
+  position: relative;
+  margin: 1.2em 0;
+}
+
+.code-lang-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 3px 10px;
+  font-size: 0.7em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--vscode-descriptionForeground, rgba(255,255,255,0.45));
+  background: rgba(128, 128, 128, 0.15);
+  border-radius: var(--radius) 0 var(--radius) 0;
+  user-select: none;
+  pointer-events: none;
+}
+
+.copy-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  opacity: 0;
+  transition: opacity 0.2s, background-color 0.2s, color 0.2s;
+  background: var(--vscode-button-secondaryBackground, rgba(128, 128, 128, 0.2));
+  color: var(--vscode-button-secondaryForeground, var(--vscode-editor-foreground));
+  border: 1px solid var(--vscode-button-border, transparent);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.code-block-wrapper:hover .copy-button {
+  opacity: 1;
+}
+
+.copy-button:hover {
+  background: var(--vscode-button-secondaryHoverBackground, rgba(128, 128, 128, 0.3));
+}
+
+.copy-button.copied {
+  background: var(--vscode-button-background, #0e639c);
+  color: var(--vscode-button-foreground, #ffffff);
+  border-color: transparent;
+}
+
+pre {
+  margin: 0;
+  padding: 1.2em 1.4em;
+  background: var(--vscode-textCodeBlock-background, rgba(0, 0, 0, 0.3));
+  border-radius: var(--radius);
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+}
+
+pre code {
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  font-size: 0.85em;
+  line-height: 1.6;
+  color: var(--vscode-editor-foreground);
+}
+
+/* ================================================================
+   Highlight.js Syntax Theme — VS Code–inspired
+   Works in both light and dark mode
+   ================================================================ */
+
+.hljs-comment,
+.hljs-quote {
+  color: #6a9955;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-addition {
+  color: #c586c0;
+}
+
+.hljs-string,
+.hljs-meta .hljs-string,
+.hljs-attribute {
+  color: #ce9178;
+}
+
+.hljs-number,
+.hljs-literal {
+  color: #b5cea8;
+}
+
+.hljs-built_in,
+.hljs-type,
+.hljs-params {
+  color: #4ec9b0;
+}
+
+.hljs-title,
+.hljs-section {
+  color: #dcdcaa;
+}
+
+.hljs-name,
+.hljs-tag {
+  color: #569cd6;
+}
+
+.hljs-attr {
+  color: #9cdcfe;
+}
+
+.hljs-variable,
+.hljs-template-variable {
+  color: #9cdcfe;
+}
+
+.hljs-regexp {
+  color: #d16969;
+}
+
+.hljs-deletion {
+  color: #f44747;
+}
+
+.hljs-symbol,
+.hljs-bullet {
+  color: #d4d4d4;
+}
+
+.hljs-meta {
+  color: #569cd6;
+}
+
+.hljs-selector-id,
+.hljs-selector-class {
+  color: #d7ba7d;
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: bold;
+}
+
+/* ---- Tables ---- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.93em;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+thead {
+  background: var(--code-bg);
+}
+
+th {
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+td {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* ---- Images ---- */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  margin: 1em 0;
+}
+
+/* ---- Mermaid diagrams ---- */
+.mermaid-block {
+  position: relative; /* Anchor for toolbar */
+  margin: 1.5em 0;
+  padding: 1.5em;
+  background: var(--vscode-textCodeBlock-background, var(--code-bg));
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  overflow-x: auto;
+  text-align: center;
+  /* Hide raw text while rendering */
+  font-size: 0;
+  color: transparent;
+  min-height: 60px;
+}
+
+.mermaid-rendered {
+  font-size: inherit;
+  color: inherit;
+}
+
+.mermaid-block svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.mermaid-error {
+  font-size: 13px;
+  color: var(--vscode-errorForeground, #f44747);
+  text-align: left;
+}
+
+.mermaid-error-title {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5em;
+  font-size: 14px;
+}
+
+.mermaid-error-detail {
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 12px;
+  white-space: pre-wrap;
+  padding: 0.6em;
+  margin: 0.4em 0;
+  background: rgba(244, 71, 71, 0.08);
+  border-radius: 4px;
+  border: 1px solid rgba(244, 71, 71, 0.2);
+  color: var(--vscode-errorForeground, #f44747);
+}
+
+.mermaid-error-source {
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 12px;
+  white-space: pre-wrap;
+  padding: 0.6em;
+  margin: 0.4em 0;
+  background: var(--code-bg);
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  color: var(--vscode-editor-foreground);
+}
+
+/* ---- Definition lists ---- */
+dl {
+  margin: 1em 0;
+}
+
+dt {
+  font-weight: 600;
+  margin-top: 0.8em;
+}
+
+dd {
+  margin-left: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+/* ---- Keyboard ---- */
+kbd {
+  display: inline-block;
+  padding: 0.15em 0.5em;
+  font-size: 0.85em;
+  font-family: var(--vscode-editor-font-family, monospace);
+  background: var(--code-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 var(--border-color);
+}
+
+/* ---- Smooth fade-in on content update ---- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+#content {
+}
+
+/* ================================================================
+   Advanced Formats: Alerts, Footnotes, Math, Frontmatter
+   ================================================================ */
+
+/* ---- GitHub Alerts ---- */
+.markdown-alert {
+  padding: 0.8em 1.2em;
+  margin: 1.2em 0;
+  border-left: 4px solid var(--border-color);
+  background: rgba(128, 128, 128, 0.05);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.markdown-alert-title {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  margin-bottom: 0.5em;
+  font-size: 14px;
+}
+
+.markdown-alert-title svg {
+  margin-right: 8px;
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.markdown-alert-note {
+  border-left-color: #0969da;
+}
+.markdown-alert-note .markdown-alert-title { color: #0969da; }
+
+.markdown-alert-tip {
+  border-left-color: #1a7f37;
+}
+.markdown-alert-tip .markdown-alert-title { color: #1a7f37; }
+
+.markdown-alert-important {
+  border-left-color: #8250df;
+}
+.markdown-alert-important .markdown-alert-title { color: #8250df; }
+
+.markdown-alert-warning {
+  border-left-color: #9a6700;
+}
+.markdown-alert-warning .markdown-alert-title { color: #9a6700; }
+
+.markdown-alert-caution {
+  border-left-color: #cf222e;
+}
+.markdown-alert-caution .markdown-alert-title { color: #cf222e; }
+
+/* ---- Details / Summary (Frontmatter & General) ---- */
+details {
+  margin: 1.2em 0;
+  padding: 0.8em 1.2em;
+  background: rgba(128, 128, 128, 0.05);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+}
+
+details.frontmatter-details {
+  background: rgba(86, 156, 214, 0.03);
+  border-color: rgba(86, 156, 214, 0.2);
+}
+
+summary {
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  font-size: 14px;
+}
+summary:hover {
+  text-decoration: underline;
+}
+details[open] summary {
+  margin-bottom: 0.8em;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.4em;
+}
+
+/* ---- Inline Formats ---- */
+mark {
+  background-color: rgba(215, 186, 125, 0.4);
+  color: inherit;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+sub, sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+sup { top: -0.5em; }
+sub { bottom: -0.25em; }
+
+/* ---- Footnotes ---- */
+.footnotes {
+  margin-top: 2.5em;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1em;
+  font-size: 0.9em;
+  opacity: 0.85;
+}
+
+.footnote-ref a, .footnote-backref {
+  text-decoration: none;
+  color: var(--vscode-textLink-foreground, #4fc1ff);
+  font-weight: 600;
+  padding: 0 2px;
+}
+.footnote-ref a:hover, .footnote-backref:hover {
+  text-decoration: underline;
+}
+
+/* ---- KaTeX Math ---- */
+.katex-display {
+  padding: 0.8em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* ---- Diff Block Colors ---- */
+.hljs-addition {
+  color: #3fb950 !important;
+  background-color: rgba(63, 185, 80, 0.15) !important;
+  display: inline-block;
+  width: 100%;
+}
+
+.hljs-deletion {
+  color: #f85149 !important;
+  background-color: rgba(248, 81, 73, 0.15) !important;
+}
+
+/* ================================================================
+   Mermaid Toolbar & Zoom Overlay
+   ================================================================ */
+
+.mermaid-toolbar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  background: var(--vscode-editor-background);
+  padding: 4px;
+  border-radius: 6px;
+  border: 1px solid var(--vscode-widget-border, rgba(128,128,128,0.3));
+  box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+  z-index: 10;
+}
+
+.mermaid-block:hover .mermaid-toolbar {
+  opacity: 1;
+}
+
+.mermaid-toolbar-divider {
+  width: 1px;
+  background: var(--vscode-widget-border, rgba(128,128,128,0.3));
+  margin: 0 2px;
+}
+
+.mermaid-btn {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  color: var(--vscode-editor-foreground);
+  border: none;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.mermaid-btn:hover {
+  background: var(--vscode-toolbar-hoverBackground, rgba(128,128,128,0.15));
+}
+
+/* Fullscreen Zoom Overlay */
+.mermaid-fullscreen {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--vscode-editor-background);
+  z-index: 999999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  overflow: auto;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.mermaid-fullscreen.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mermaid-fullscreen-content {
+  background: var(--vscode-editor-background);
+  padding: 2rem;
+  border-radius: var(--radius);
+  max-width: 95vw;
+  max-height: 95vh;
+  overflow: auto;
+  position: relative;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.mermaid-zoom-container svg {
+  max-width: none;
+  height: auto;
+}
+
+.mermaid-fullscreen-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  color: var(--vscode-editor-foreground);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.mermaid-fullscreen-close:hover {
+  opacity: 1;
+}
+
